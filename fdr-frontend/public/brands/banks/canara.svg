@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0077b6"/>
+      <stop offset="52%" stop-color="#023e8a"/>
+      <stop offset="100%" stop-color="#191940"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="450" fill="url(#bg)"/>
+  <!-- Canara Bank Interlocking Blue & Gold Ribbon Triangle Emblem -->
+  <g transform="translate(84, 140)">
+    <polygon points="86,10 16,148 156,148" fill="none" stroke="#ffb600" stroke-width="20" stroke-linejoin="round"/>
+    <polygon points="86,162 22,42 150,42" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linejoin="round"/>
+  </g>
+  <text x="272" y="224" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="900" font-size="66" letter-spacing="-1">Canara Bank</text>
+  <rect x="274" y="244" width="405" height="4" rx="2" fill="#ffb600"/>
+  <text x="274" y="278" fill="#fef08a" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="4">TOGETHER WE CAN • GOVT. OF INDIA</text>
+</svg>

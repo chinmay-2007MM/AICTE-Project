@@ -1,0 +1,131 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: aicte_fdr_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fdr_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fdr_dev_password_only}
+      POSTGRES_DB: ${POSTGRES_DB:-fdr_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fdr_admin} -d ${POSTGRES_DB:-fdr_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - fdr_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aicte_fdr_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      PROJECT_NAME: "AICTE Security Deposit & FDR Management Portal Backend"
+      ENVIRONMENT: development
+      DEBUG: "True"
+      POSTGRES_SERVER: db
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-fdr_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fdr_dev_password_only}
+      POSTGRES_DB: ${POSTGRES_DB:-fdr_db}
+      OPA_SERVER_URL: http://opa:8181
+      OPA_ENABLED: "True"
+      OPA_FAIL_CLOSED: "True"
+      OPA_TIMEOUT_SECONDS: "5"
+      PRISM_MOCK_URL: http://prism:4010
+      BANK_PROVIDER_TYPE: ${BANK_PROVIDER_TYPE:-SIMULATED}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-mock}
+      EMAIL_MODE: ${EMAIL_MODE:-simulated}
+      DEMO_MODE: ${DEMO_MODE:-True}
+      DEMO_EMAIL_ALLOWLIST: '["accounts@coep.example.edu","principal@coep.example.edu","accounts@vjti.example.edu","registrar@dtu.example.edu"]'
+      EMAIL_SMTP_HOST: ${EMAIL_SMTP_HOST:-smtp.gmail.com}
+      EMAIL_SMTP_PORT: ${EMAIL_SMTP_PORT:-587}
+      EMAIL_SMTP_USER: ${EMAIL_SMTP_USER:-admin.aicte@gmail.com}
+      EMAIL_SMTP_PASSWORD: ${EMAIL_SMTP_PASSWORD:-}
+      EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS:-admin.aicte@gmail.com}
+      GMAIL_SENDER_EMAIL: ${GMAIL_SENDER_EMAIL:-admin.aicte@gmail.com}
+      GMAIL_TOKEN_PATH: credentials/gmail_token.json
+      GMAIL_CREDENTIALS_PATH: credentials/gmail_credentials.json
+    volumes:
+      - ./backend:/app
+      - ./credentials:/app/credentials
+      - ./openapi:/app/openapi:ro
+      - ./datasets:/app/datasets:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      opa:
+        condition: service_healthy
+      prism:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - fdr_network
+
+  prism:
+    image: stoplight/prism:5.15.10
+    container_name: aicte_fdr_prism
+    restart: unless-stopped
+    command:
+      - "mock"
+      - "-h"
+      - "0.0.0.0"
+      - "-p"
+      - "4010"
+      - "-m"
+      - "false"
+      - "/spec/bank-verification-api.yaml"
+    volumes:
+      - ./openapi/bank-verification-api.yaml:/spec/bank-verification-api.yaml:ro
+    ports:
+      - "${PRISM_PORT:-4010}:4010"
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/bin/wget -q -O - http://127.0.0.1:4010/health | grep -q 'UP' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
+    networks:
+      - fdr_network
+
+  opa:
+    image: openpolicyagent/opa:0.68.0-static
+    container_name: aicte_fdr_opa
+    restart: unless-stopped
+    command:
+      - "run"
+      - "--server"
+      - "--addr=0.0.0.0:8181"
+      - "--log-level=info"
+    ports:
+      - "${OPA_PORT:-8181}:8181"
+    healthcheck:
+      test: ["CMD", "/opa", "version"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 2s
+    networks:
+      - fdr_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  fdr_network:
+    driver: bridge

@@ -1,0 +1,103 @@
+{
+  "digital_standard.pdf": {
+    "bank_name": "State Bank of India",
+    "branch_name": "Nariman Point",
+    "ifsc_code": "SBIN0001234",
+    "fdr_number": "SBI-FDR-2026-8801",
+    "principal_amount": "500000.00",
+    "currency": "INR",
+    "issue_date": "2026-01-10",
+    "maturity_date": "2031-01-10",
+    "interest_rate": "7.25",
+    "beneficiary": "COEP Technological University",
+    "has_aicte_joint_lien": true,
+    "review_required": false
+  },
+  "scanned_ocr.pdf": {
+    "bank_name": "Canara Bank",
+    "branch_name": "Shivaji Road",
+    "fdr_number": "CAN-FDR-2026-4402",
+    "principal_amount": "1500000.00",
+    "currency": "INR",
+    "issue_date": "2026-02-15",
+    "maturity_date": "2031-02-15",
+    "interest_rate": "7.50",
+    "has_aicte_joint_lien": true,
+    "review_required": false
+  },
+  "multi_page.pdf": {
+    "bank_name": "Punjab National Bank",
+    "branch_name": "Connaught Place",
+    "fdr_number": "PNB-FDR-2026-7731",
+    "principal_amount": "2000000.00",
+    "issue_date": "2026-03-01",
+    "maturity_date": "2031-03-01",
+    "interest_rate": "7.10",
+    "page_count": 2,
+    "has_aicte_joint_lien": true
+  },
+  "table_layout.pdf": {
+    "bank_name": "HDFC Bank",
+    "branch_name": "MG Road",
+    "fdr_number": "HDFC-FDR-2026-9904",
+    "principal_amount": "3500000.00",
+    "issue_date": "2026-01-20",
+    "maturity_date": "2031-01-20",
+    "interest_rate": "7.60"
+  },
+  "indian_currency.pdf": {
+    "bank_name": "Bank of Baroda",
+    "fdr_number": "BOB-2026-IN-4921",
+    "principal_amount": "2500000.00",
+    "currency": "INR",
+    "issue_date": "2026-02-05",
+    "maturity_date": "2031-02-05"
+  },
+  "leading_zeros.pdf": {
+    "bank_name": "Union Bank of India",
+    "fdr_number": "00000049281726",
+    "principal_amount": "1000000.00",
+    "issue_date": "2026-01-12",
+    "maturity_date": "2031-01-12"
+  },
+  "multiple_dates_amounts.pdf": {
+    "bank_name": "ICICI Bank",
+    "fdr_number": "ICICI-FDR-2026-6192",
+    "principal_amount": "1000000.00",
+    "issue_date": "2026-01-05",
+    "maturity_date": "2031-01-05"
+  },
+  "missing_optional_fields.pdf": {
+    "bank_name": "Indian Bank",
+    "fdr_number": "IND-FDR-2026-3390",
+    "principal_amount": "750000.00",
+    "issue_date": "2026-01-14",
+    "maturity_date": "2031-01-14",
+    "branch_name": null,
+    "ifsc_code": null,
+    "interest_rate": null
+  },
+  "ambiguous_conflicting.pdf": {
+    "bank_name": "Central Bank of India",
+    "principal_amount": "600000.00",
+    "review_required": true
+  },
+  "low_quality_scan.pdf": {
+    "bank_name": "Canara Bank",
+    "fdr_number": "CAN-FDR-2026-4402",
+    "is_scanned": true
+  },
+  "blank_document.pdf": {
+    "expected_status": "NO_USABLE_TEXT_FOUND",
+    "confidence": 0.0
+  },
+  "corrupt_invalid.pdf": {
+    "expected_status": "PDF_TEXT_EXTRACTION_FAILED"
+  },
+  "unsupported_format.txt": {
+    "expected_error": "Unsupported file extension"
+  },
+  "oversized_document.pdf": {
+    "expected_error": "File exceeds maximum allowed size"
+  }
+}

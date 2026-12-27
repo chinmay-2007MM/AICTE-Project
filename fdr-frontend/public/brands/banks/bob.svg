@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f26522"/>
+      <stop offset="48%" stop-color="#9a3412"/>
+      <stop offset="100%" stop-color="#162b75"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="450" fill="url(#bg)"/>
+  <!-- Bank of Baroda Iconic 'Baroda Sun' Dual-B Emblem -->
+  <g transform="translate(84, 140)">
+    <circle cx="84" cy="85" r="76" fill="#ffffff"/>
+    <path d="M48 36 H82 C104 36, 114 48, 114 62 C114 74, 104 82, 92 84 C108 86, 120 96, 120 112 C120 128, 106 138, 82 138 H48 Z" fill="#f26522"/>
+    <circle cx="80" cy="62" r="12" fill="#ffffff"/>
+    <circle cx="82" cy="110" r="14" fill="#ffffff"/>
+    <!-- Sun rays -->
+    <line x1="118" y1="54" x2="146" y2="38" stroke="#f26522" stroke-width="7" stroke-linecap="round"/>
+    <line x1="126" y1="84" x2="152" y2="84" stroke="#f26522" stroke-width="7" stroke-linecap="round"/>
+    <line x1="118" y1="114" x2="146" y2="130" stroke="#f26522" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <text x="268" y="216" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="900" font-size="60" letter-spacing="-1">Bank of Baroda</text>
+  <text x="270" y="260" fill="#fed7aa" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="4">INDIA'S INTERNATIONAL BANK</text>
+</svg>

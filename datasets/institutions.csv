@@ -1,0 +1,26 @@
+id,institution_code,institution_name,address,state,contact_email,contact_phone,is_active
+38876a73-eda2-5c0f-8a78-74b6be2dfac3,COEP-001,COEP Technological University,"Wellesley Rd, Shivajinagar, Pune, 411005",Maharashtra,director@coep.ac.in,+91-20-25507000,true
+f1334928-75f1-5f17-af9e-af6db8f5f5d7,VJTI-002,Veermata Jijabai Technological Institute,"H R Mahajani Rd, Matunga, Mumbai, 400019",Maharashtra,director@vjti.ac.in,+91-22-24198101,true
+f2139a1e-9a31-50a4-9298-0342f450550e,AICTE-INST-003,Delhi Technological University,"Shahbad Daulatpur, Main Bawana Road, Delhi, 110042",Delhi,registrar@dtu.ac.in,+91-11-27871018,true
+908f0d92-d89b-51b6-8586-50c4523291d0,AICTE-INST-004,College of Engineering Guindy,"12, Sardar Patel Rd, Guindy, Chennai, 600025",Tamil Nadu,dean@ceg.annauniv.edu,+91-44-22358491,true
+69202805-f4e7-555b-8e47-8d5373603e3b,AICTE-INST-005,Jadavpur University Faculty of Engineering,"188, Raja S.C. Mallick Rd, Jadavpur, Kolkata, 700032",West Bengal,registrar@jadavpuruniversity.in,+91-33-24146666,true
+a258c2d2-d193-50d4-943f-597cfd350236,AICTE-INST-006,BMS College of Engineering,"Bull Temple Rd, Basavanagudi, Bengaluru, 560019",Karnataka,principal@bmsce.ac.in,+91-80-26622130,true
+fd788b83-f2ab-5186-be0c-d8b88b17acff,AICTE-INST-007,RV College of Engineering,"Mysore Rd, RV Vidyaniketan, Bengaluru, 560059",Karnataka,principal@rvce.edu.in,+91-80-68188100,true
+fc2ae072-4b5a-58ba-9891-95346e0cdd14,AICTE-INST-008,PSG College of Technology,"Avinashi Rd, Peelamedu, Coimbatore, 641004",Tamil Nadu,principal@psgtech.edu,+91-422-2572177,true
+cee77941-6ca7-54c0-b024-aaa31e0284db,AICTE-INST-009,Thapar Institute of Engineering and Technology,"Bhadson Rd, Adarsh Nagar, Patiala, 147004",Punjab,registrar@thapar.edu,+91-175-2393021,true
+7921a6bd-19ab-58d5-9ecb-c3a31bbc7794,AICTE-INST-010,Birla Institute of Technology Mesra,"Mesra, Ranchi, 835215",Jharkhand,registrar@bitmesra.ac.in,+91-651-2275444,true
+32316e53-e387-59c8-a4de-1cbe8ca40ef6,AICTE-INST-011,Harcourt Butler Technical University,"Nawabganj, Kanpur, 208002",Uttar Pradesh,registrar@hbtu.ac.in,+91-512-2534001,true
+f827ecac-a66a-5984-b0ac-2fba7c651275,AICTE-INST-012,Institute of Chemical Technology Mumbai,"Nathalal Parekh Marg, Matunga, Mumbai, 400019",Maharashtra,vc@ictmumbai.edu.in,+91-22-33611111,true
+958a8d94-2f2e-5b59-937c-366ccf422279,AICTE-INST-013,Walchand College of Engineering,"A/P Vishrambag, Sangli, 416415",Maharashtra,director@walchandsangli.ac.in,+91-233-2229555,true
+a33aa093-a081-5990-b28e-915c353ac40c,AICTE-INST-014,Sardar Patel Institute of Technology,"Munshi Nagar, Andheri West, Mumbai, 400058",Maharashtra,principal@spit.ac.in,+91-22-26707440,true
+68ec4f7f-83e4-5446-b817-2b9834324587,AICTE-INST-015,Motilal Nehru National Institute of Technology,"Teliarganj, Prayagraj, 211004",Uttar Pradesh,director@mnnit.ac.in,+91-532-2545404,true
+a94f900d-54fa-5e14-9827-9026c4504b4d,AICTE-INST-016,Chaitanya Bharathi Institute of Technology,"Gandipet, Hyderabad, 500075",Telangana,principal@cbit.ac.in,+91-40-24193276,true
+294911e4-aa0f-5c81-964f-cf0d461636e8,AICTE-INST-017,Vasavi College of Engineering,"Ibrahimbagh, Hyderabad, 500031",Telangana,principal@vce.ac.in,+91-40-23146002,true
+2daa27df-cdf5-5d65-a724-16a64b6d82b5,AICTE-INST-018,LD College of Engineering,"120, Circular Road, Navrangpura, Ahmedabad, 380015",Gujarat,principal@ldce.ac.in,+91-79-26302887,true
+c79009a7-0977-57f7-b6fd-da0c4b4eb1a1,AICTE-INST-019,Government College of Technology Coimbatore,"Thadagam Rd, Coimbatore, 641013",Tamil Nadu,principal@gct.ac.in,+91-422-2432221,true
+a4cb7734-3140-53ec-84fb-25f38de3a928,AICTE-INST-020,Netaji Subhas University of Technology,"Sector 3, Dwarka, New Delhi, 110078",Delhi,registrar@nsut.ac.in,+91-11-25000100,true
+c8ccccbe-f73c-5016-b1de-774e32bbcab2,AICTE-INST-021,Indira Gandhi Delhi Technical University for Women,"James Church, Kashmere Gate, Delhi, 110006",Delhi,registrar@igdtuw.ac.in,+91-11-23900220,true
+5533ae38-3e98-5e12-a93f-f296fd07252a,AICTE-INST-022,University College of Engineering Osmania,"Osmania University, Amberpet, Hyderabad, 500007",Telangana,principal@uceou.edu,+91-40-27098254,true
+1553cf39-b8c4-5eca-8a4d-4e3105a1b84e,AICTE-INST-023,Andhra University College of Engineering,"South Campus, Andhra University, Visakhapatnam, 530003",Andhra Pradesh,principal@auce.andhrauniversity.edu.in,+91-891-2844111,true
+b6f5eff1-108b-523a-bae0-422ba4fca780,AICTE-INST-024,Government Engineering College Thrissur,"Engineering College PO, Ramavarmapuram, Thrissur, 680009",Kerala,principal@gectcr.ac.in,+91-487-2334144,true
+02483d0a-172b-5e6c-8007-514294001604,AICTE-INST-025,The National Institute of Engineering Mysuru,"Manandavadi Rd, Vidyaranyapura, Mysuru, 570008",Karnataka,principal@nie.ac.in,+91-821-2480475,true

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b3b8c"/>
+      <stop offset="58%" stop-color="#072254"/>
+      <stop offset="100%" stop-color="#785008"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="450" fill="url(#bg)"/>
+  <g transform="translate(88, 145)">
+    <circle cx="80" cy="80" r="74" fill="#fbbf24"/>
+    <circle cx="80" cy="80" r="48" fill="#0b3b8c"/>
+    <circle cx="80" cy="80" r="22" fill="#fbbf24"/>
+  </g>
+  <text x="274" y="224" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="900" font-size="68" letter-spacing="-1">Indian Bank</text>
+  <text x="276" y="266" fill="#fde68a" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="4">YOUR OWN BANK • GOVT. OF INDIA</text>
+</svg>

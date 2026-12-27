@@ -1,0 +1,2 @@
+This directory holds versioned Alembic database migration scripts.
+Migrations will be generated in Phase 1 when the business domain schema is introduced.

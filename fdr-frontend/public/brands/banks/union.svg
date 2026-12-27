@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="46%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#091538"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="450" fill="url(#bg)"/>
+  <!-- Union Bank of India Interlocking Red & Blue 'U' Emblem -->
+  <g transform="translate(86, 142)">
+    <rect x="8" y="8" width="150" height="150" rx="30" fill="#ffffff"/>
+    <path d="M46 42 V94 C46 118, 120 118, 120 94 V42" fill="none" stroke="#e31837" stroke-width="24" stroke-linecap="round"/>
+    <path d="M68 58 V90 C68 102, 98 102, 98 90 V58" fill="none" stroke="#004c8f" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <text x="274" y="214" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="900" font-size="66" letter-spacing="-1">Union Bank</text>
+  <text x="276" y="256" fill="#93c5fd" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="2">OF INDIA</text>
+  <text x="278" y="288" fill="#fecaca" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="3.5">GOOD PEOPLE TO BANK WITH</text>
+</svg>

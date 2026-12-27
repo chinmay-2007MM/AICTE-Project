@@ -1,0 +1,667 @@
+openapi: 3.1.0
+info:
+  title: AICTE Scheduled Bank FDR Verification API
+  version: 1.0.0
+  description: >-
+    Authoritative Core Banking System (CBS) and Sandbox verification gateway contract
+    for the AICTE Security Deposit & Fixed Deposit Receipt (FDR) Management Portal.
+    Defines schemas, deterministic simulation scenarios, field comparison payloads,
+    security protocols, and standardized banking error formats.
+  contact:
+    name: AICTE FDR Technical Governance Group
+    email: fdr-tech@aicte-india.org
+  license:
+    name: Proprietary - Government of India / AICTE
+
+servers:
+  - url: http://prism:4010
+    description: Stoplight Prism Mock Server (Local / CI Simulation)
+  - url: https://cbs-sandbox.scheduledbank.gov.in/api
+    description: Authorized Scheduled Bank CBS Sandbox Environment
+  - url: https://cbs-live.scheduledbank.gov.in/api
+    description: Live Core Banking Gateway (Authorized Leased Line / mTLS)
+
+tags:
+  - name: Health
+    description: Gateway diagnostics and readiness probes
+  - name: Verification
+    description: Fixed Deposit Receipt verification and status inspection
+
+paths:
+  /health:
+    get:
+      tags:
+        - Health
+      summary: Banking Gateway Health Check
+      description: Returns operational readiness and diagnostic state of the banking CBS gateway or mock server.
+      operationId: checkGatewayHealth
+      responses:
+        "200":
+          description: Gateway is operational and ready to process verification requests.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              examples:
+                healthy_gateway:
+                  summary: Operational Gateway
+                  value:
+                    status: UP
+                    service: prism-bank-verification-mock
+                    version: 1.0.0
+                    timestamp: "2026-10-27T14:00:00Z"
+                    mode: SIMULATED
+
+  /v1/fdr-verifications:
+    post:
+      tags:
+        - Verification
+      summary: Verify FDR Instrument
+      description: >-
+        Submits normalized FDR details to the Core Banking System or Prism simulation
+        gateway to verify deposit authenticity, principal amount, tenure, beneficiary,
+        and lien marking.
+      operationId: verifyFDRInstrument
+      parameters:
+        - name: X-Request-ID
+          in: header
+          required: false
+          description: Unique client-generated correlation ID for tracing across gateways.
+          schema:
+            type: string
+            example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+        - name: Prefer
+          in: header
+          required: false
+          description: >-
+            Stoplight Prism control header to select deterministic simulation scenarios
+            or HTTP status codes (e.g. `example=matching_fdr` or `code=404`).
+          schema:
+            type: string
+            example: "example=matching_fdr"
+      requestBody:
+        required: true
+        description: Normalized FDR parameters extracted from OCR document or officer input.
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FDRVerificationRequest"
+            examples:
+              standard_request:
+                summary: Standard SBI FDR Submission
+                value:
+                  request_id: "REQ-2026-FDR-001"
+                  fdr_number: "SBIN00123456789"
+                  bank_name: "State Bank of India"
+                  ifsc_code: "SBIN0001234"
+                  principal_amount: 2500000.00
+                  currency: "INR"
+                  issue_date: "2026-01-15"
+                  maturity_date: "2029-01-15"
+                  beneficiary_name: "AICTE New Delhi"
+                  account_number: "987654321012"
+      responses:
+        "200":
+          description: Verification executed successfully by the banking gateway.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BankVerificationResponse"
+              examples:
+                matching_fdr:
+                  summary: Successful Verification (Matching Instrument)
+                  value:
+                    outcome: CONFIRMED
+                    result_code: MATCH_CONFIRMED
+                    status_code: 200
+                    mode: SIMULATED
+                    banner: "STOPLIGHT PRISM SIMULATED BANK API — SYNTHETIC DATA"
+                    is_confirmed: false
+                    cbs_reference_id: "CBS-SIM-8849201"
+                    request_id: "REQ-2026-FDR-001"
+                    verified_at: "2026-10-27T14:00:00Z"
+                    bank_name: "State Bank of India"
+                    fdr_number: "SBIN00123456789"
+                    cbs_recorded_principal: 2500000.00
+                    cbs_recorded_currency: "INR"
+                    cbs_recorded_issue_date: "2026-01-15"
+                    cbs_recorded_maturity_date: "2029-01-15"
+                    cbs_recorded_beneficiary: "AICTE New Delhi"
+                    cbs_recorded_ifsc: "SBIN0001234"
+                    cbs_recorded_account_number: "987654321012"
+                    lien_marked_to_aicte: true
+                    discrepancy_fields: []
+                    unsupported_fields: []
+                    message: "Instrument details verified and confirmed against CBS registry. Lien successfully marked."
+                mismatch_amount:
+                  summary: Discrepancy - Principal Amount Mismatch
+                  value:
+                    outcome: MISMATCH
+                    result_code: PRINCIPAL_MISMATCH
+                    status_code: 200
+                    mode: SIMULATED
+                    banner: "STOPLIGHT PRISM SIMULATED BANK API — SYNTHETIC DATA"
+                    is_confirmed: false
+                    cbs_reference_id: "CBS-SIM-8849202"
+                    request_id: "REQ-2026-FDR-002"
+                    verified_at: "2026-10-27T14:00:00Z"
+                    bank_name: "State Bank of India"
+                    fdr_number: "SBIN00123456789"
+                    cbs_recorded_principal: 2000000.00
+                    cbs_recorded_currency: "INR"
+                    cbs_recorded_issue_date: "2026-01-15"
+                    cbs_recorded_maturity_date: "2029-01-15"
+                    cbs_recorded_beneficiary: "AICTE New Delhi"
+                    cbs_recorded_ifsc: "SBIN0001234"
+                    cbs_recorded_account_number: "987654321012"
+                    lien_marked_to_aicte: true
+                    discrepancy_fields:
+                      - "principal_amount"
+                    unsupported_fields: []
+                    message: "CBS recorded principal (INR 20,00,000.00) differs from submitted amount (INR 25,00,000.00)."
+                mismatch_identifier:
+                  summary: Discrepancy - FDR Number or IFSC Mismatch
+                  value:
+                    outcome: MISMATCH
+                    result_code: IDENTIFIER_MISMATCH
+                    status_code: 200
+                    mode: SIMULATED
+                    banner: "STOPLIGHT PRISM SIMULATED BANK API — SYNTHETIC DATA"
+                    is_confirmed: false
+                    cbs_reference_id: "CBS-SIM-8849203"
+                    request_id: "REQ-2026-FDR-003"
+                    verified_at: "2026-10-27T14:00:00Z"
+                    bank_name: "State Bank of India"
+                    fdr_number: "SBIN00123456789"
+                    cbs_recorded_principal: 2500000.00
+                    cbs_recorded_currency: "INR"
+                    cbs_recorded_issue_date: "2026-01-15"
+                    cbs_recorded_maturity_date: "2029-01-15"
+                    cbs_recorded_beneficiary: "AICTE New Delhi"
+                    cbs_recorded_ifsc: "SBIN0009999"
+                    cbs_recorded_account_number: "987654321012"
+                    lien_marked_to_aicte: false
+                    discrepancy_fields:
+                      - "ifsc_code"
+                      - "lien_status"
+                    unsupported_fields: []
+                    message: "Branch IFSC code does not match CBS record. Lien not marked to AICTE."
+                mismatch_date:
+                  summary: Discrepancy - Tenure / Maturity Date Mismatch
+                  value:
+                    outcome: MISMATCH
+                    result_code: MATURITY_DATE_MISMATCH
+                    status_code: 200
+                    mode: SIMULATED
+                    banner: "STOPLIGHT PRISM SIMULATED BANK API — SYNTHETIC DATA"
+                    is_confirmed: false
+                    cbs_reference_id: "CBS-SIM-8849204"
+                    request_id: "REQ-2026-FDR-004"
+                    verified_at: "2026-10-27T14:00:00Z"
+                    bank_name: "State Bank of India"
+                    fdr_number: "SBIN00123456789"
+                    cbs_recorded_principal: 2500000.00
+                    cbs_recorded_currency: "INR"
+                    cbs_recorded_issue_date: "2026-01-15"
+                    cbs_recorded_maturity_date: "2027-01-15"
+                    cbs_recorded_beneficiary: "AICTE New Delhi"
+                    cbs_recorded_ifsc: "SBIN0001234"
+                    cbs_recorded_account_number: "987654321012"
+                    lien_marked_to_aicte: true
+                    discrepancy_fields:
+                      - "maturity_date"
+                    unsupported_fields: []
+                    message: "Deposit tenure in CBS is 1 year (matures 2027-01-15), conflicting with required 3-year term."
+                expired_deposit:
+                  summary: Instrument Expired / Liquidated at Bank
+                  value:
+                    outcome: EXPIRED
+                    result_code: DEPOSIT_LIQUIDATED
+                    status_code: 200
+                    mode: SIMULATED
+                    banner: "STOPLIGHT PRISM SIMULATED BANK API — SYNTHETIC DATA"
+                    is_confirmed: false
+                    cbs_reference_id: "CBS-SIM-8849205"
+                    request_id: "REQ-2026-FDR-005"
+                    verified_at: "2026-10-27T14:00:00Z"
+                    bank_name: "State Bank of India"
+                    fdr_number: "SBIN00123456789"
+                    cbs_recorded_principal: 0.00
+                    cbs_recorded_currency: "INR"
+                    cbs_recorded_issue_date: "2020-01-15"
+                    cbs_recorded_maturity_date: "2023-01-15"
+                    cbs_recorded_beneficiary: "AICTE New Delhi"
+                    cbs_recorded_ifsc: "SBIN0001234"
+                    cbs_recorded_account_number: "987654321012"
+                    lien_marked_to_aicte: false
+                    discrepancy_fields:
+                      - "lifecycle_status"
+                    unsupported_fields: []
+                    message: "Fixed deposit matured on 2023-01-15 and has been closed or liquidated in core banking."
+                unsupported_fields:
+                  summary: Verification Confirmed with Unsupported Secondary Fields
+                  value:
+                    outcome: CONFIRMED
+                    result_code: MATCH_WITH_UNSUPPORTED_FIELDS
+                    status_code: 200
+                    mode: SIMULATED
+                    banner: "STOPLIGHT PRISM SIMULATED BANK API — SYNTHETIC DATA"
+                    is_confirmed: false
+                    cbs_reference_id: "CBS-SIM-8849206"
+                    request_id: "REQ-2026-FDR-006"
+                    verified_at: "2026-10-27T14:00:00Z"
+                    bank_name: "State Bank of India"
+                    fdr_number: "SBIN00123456789"
+                    cbs_recorded_principal: 2500000.00
+                    cbs_recorded_currency: "INR"
+                    cbs_recorded_issue_date: "2026-01-15"
+                    cbs_recorded_maturity_date: "2029-01-15"
+                    cbs_recorded_beneficiary: "AICTE New Delhi"
+                    cbs_recorded_ifsc: "SBIN0001234"
+                    cbs_recorded_account_number: "987654321012"
+                    lien_marked_to_aicte: true
+                    discrepancy_fields: []
+                    unsupported_fields:
+                      - "auto_renewal_clause"
+                      - "nominee_name"
+                    message: "Core FDR parameters confirmed. Bank CBS gateway does not support real-time nominee or renewal clause queries."
+
+        "400":
+          description: Malformed verification payload or parameter schema violation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                bad_request:
+                  summary: Missing Mandatory Fields
+                  value:
+                    error_code: INVALID_PAYLOAD
+                    error_message: "Mandatory verification field 'fdr_number' is missing or blank."
+                    request_id: "REQ-ERR-400"
+                    timestamp: "2026-10-27T14:00:00Z"
+                    status_code: 400
+                    details:
+                      missing_fields: ["fdr_number"]
+
+        "401":
+          description: Missing or invalid API credentials (X-API-Key / OAuth token).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                unauthorized:
+                  summary: Unauthorized Access
+                  value:
+                    error_code: AUTHENTICATION_FAILED
+                    error_message: "Invalid or expired banking gateway API key."
+                    request_id: "REQ-ERR-401"
+                    timestamp: "2026-10-27T14:00:00Z"
+                    status_code: 401
+                    details: {}
+
+        "404":
+          description: Instrument not found in Core Banking System registry.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                not_found:
+                  summary: FDR Not Found in Bank CBS
+                  value:
+                    error_code: INSTRUMENT_NOT_FOUND
+                    error_message: "FDR number not located in core banking records."
+                    request_id: "REQ-ERR-404"
+                    timestamp: "2026-10-27T14:00:00Z"
+                    status_code: 404
+                    details:
+                      queried_fdr: "UNKNOWN-FDR-999"
+
+        "429":
+          description: Gateway rate limit or concurrent connection quota exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                rate_limited:
+                  summary: Rate Limit Exceeded
+                  value:
+                    error_code: RATE_LIMIT_EXCEEDED
+                    error_message: "Too many verification requests. Rate quota of 60 req/min exceeded."
+                    request_id: "REQ-ERR-429"
+                    timestamp: "2026-10-27T14:00:00Z"
+                    status_code: 429
+                    details:
+                      retry_after_seconds: 60
+
+        "500":
+          description: Internal Core Banking System exception.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                internal_error:
+                  summary: Core Banking Internal Error
+                  value:
+                    error_code: CBS_INTERNAL_ERROR
+                    error_message: "Internal banking host communication failure."
+                    request_id: "REQ-ERR-500"
+                    timestamp: "2026-10-27T14:00:00Z"
+                    status_code: 500
+                    details: {}
+
+        "502":
+          description: Bad gateway or malformed upstream CBS payload.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                malformed_response:
+                  summary: Malformed Response
+                  value:
+                    error_code: MALFORMED_UPSTREAM_RESPONSE
+                    error_message: "Upstream Core Banking gateway returned non-conformant payload."
+                    request_id: "REQ-ERR-502"
+                    timestamp: "2026-10-27T14:00:00Z"
+                    status_code: 502
+                    details: {}
+
+        "503":
+          description: Bank service temporarily unavailable (maintenance or CBS outage).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                service_unavailable:
+                  summary: Core Banking Gateway Unavailable
+                  value:
+                    error_code: GATEWAY_UNAVAILABLE
+                    error_message: "Bank verification gateway is currently unreachable or down for EOD batch processing."
+                    request_id: "REQ-ERR-503"
+                    timestamp: "2026-10-27T14:00:00Z"
+                    status_code: 503
+                    details: {}
+
+        "504":
+          description: Core Banking System timed out waiting for backend ledger response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                gateway_timeout:
+                  summary: Gateway Read Timeout
+                  value:
+                    error_code: GATEWAY_TIMEOUT
+                    error_message: "Core Banking backend ledger timed out after 10000ms."
+                    request_id: "REQ-ERR-504"
+                    timestamp: "2026-10-27T14:00:00Z"
+                    status_code: 504
+                    details:
+                      timeout_seconds: 10
+
+  /v1/fdr-verifications/{request_id}:
+    get:
+      tags:
+        - Verification
+      summary: Retrieve Verification Record
+      description: Fetches previously executed bank verification check by correlation ID.
+      operationId: getFDRVerificationRecord
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          description: Unique correlation ID of the verification request.
+          schema:
+            type: string
+            example: "REQ-2026-FDR-001"
+      responses:
+        "200":
+          description: Verification check found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BankVerificationResponse"
+        "404":
+          description: Verification record not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key allocated to authorized banking client.
+    ClientIdAuth:
+      type: apiKey
+      in: header
+      name: X-Client-ID
+      description: Client application identifier.
+
+  schemas:
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - service
+      properties:
+        status:
+          type: string
+          enum: [UP, DEGRADED, DOWN]
+          example: "UP"
+        service:
+          type: string
+          example: "prism-bank-verification-mock"
+        version:
+          type: string
+          example: "1.0.0"
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-10-27T14:00:00Z"
+        mode:
+          type: string
+          enum: [SIMULATED, SANDBOX, PRODUCTION]
+          example: "SIMULATED"
+
+    FDRVerificationRequest:
+      type: object
+      required:
+        - request_id
+        - fdr_number
+        - bank_name
+        - principal_amount
+        - issue_date
+        - maturity_date
+        - beneficiary_name
+      properties:
+        request_id:
+          type: string
+          description: Unique client correlation request identifier.
+          example: "REQ-2026-FDR-001"
+        fdr_number:
+          type: string
+          minLength: 3
+          maxLength: 64
+          description: Primary fixed deposit receipt or certificate number.
+          example: "SBIN00123456789"
+        bank_name:
+          type: string
+          description: Name of the Scheduled Commercial Bank.
+          example: "State Bank of India"
+        ifsc_code:
+          type: string
+          pattern: "^[A-Z]{4}0[A-Z0-9]{6}$"
+          description: 11-character Indian Financial System Code.
+          example: "SBIN0001234"
+        principal_amount:
+          type: number
+          format: double
+          minimum: 1.00
+          description: Principal deposit value in INR.
+          example: 2500000.00
+        currency:
+          type: string
+          default: "INR"
+          example: "INR"
+        issue_date:
+          type: string
+          format: date
+          description: Date of FDR creation / deposit start.
+          example: "2026-01-15"
+        maturity_date:
+          type: string
+          format: date
+          description: Maturity date of the fixed deposit instrument.
+          example: "2029-01-15"
+        beneficiary_name:
+          type: string
+          description: Beneficiary name to whom instrument is pledged.
+          example: "AICTE New Delhi"
+        account_number:
+          type: string
+          description: Linked Core Banking deposit or customer account number.
+          example: "987654321012"
+
+    BankVerificationResponse:
+      type: object
+      required:
+        - outcome
+        - result_code
+        - status_code
+        - mode
+        - is_confirmed
+        - request_id
+        - verified_at
+        - bank_name
+        - fdr_number
+        - message
+      properties:
+        outcome:
+          type: string
+          enum:
+            - CONFIRMED
+            - MISMATCH
+            - EXPIRED
+            - UNAVAILABLE
+            - TIMEOUT
+            - RATE_LIMITED
+            - UNAUTHORIZED
+            - SCHEMA_ERROR
+            - NOT_FOUND
+          example: "CONFIRMED"
+        result_code:
+          type: string
+          description: High-level outcome code.
+          example: "MATCH_CONFIRMED"
+        status_code:
+          type: integer
+          example: 200
+        mode:
+          type: string
+          enum: [SIMULATED, SANDBOX, PRODUCTION]
+          example: "SIMULATED"
+        banner:
+          type: string
+          description: Disclaimer banner required on all simulated outputs.
+          example: "STOPLIGHT PRISM SIMULATED BANK API — SYNTHETIC DATA"
+        is_confirmed:
+          type: boolean
+          description: True ONLY if confirmed by authoritative live/sandbox gateway. Always false for simulation.
+          example: false
+        cbs_reference_id:
+          type: string
+          description: Core banking transaction or audit trail reference ID.
+          example: "CBS-SIM-8849201"
+        request_id:
+          type: string
+          example: "REQ-2026-FDR-001"
+        verified_at:
+          type: string
+          format: date-time
+          example: "2026-10-27T14:00:00Z"
+        bank_name:
+          type: string
+          example: "State Bank of India"
+        fdr_number:
+          type: string
+          example: "SBIN00123456789"
+        cbs_recorded_principal:
+          type: number
+          format: double
+          example: 2500000.00
+        cbs_recorded_currency:
+          type: string
+          example: "INR"
+        cbs_recorded_issue_date:
+          type: string
+          format: date
+          example: "2026-01-15"
+        cbs_recorded_maturity_date:
+          type: string
+          format: date
+          example: "2029-01-15"
+        cbs_recorded_beneficiary:
+          type: string
+          example: "AICTE New Delhi"
+        cbs_recorded_ifsc:
+          type: string
+          example: "SBIN0001234"
+        cbs_recorded_account_number:
+          type: string
+          example: "987654321012"
+        lien_marked_to_aicte:
+          type: boolean
+          example: true
+        discrepancy_fields:
+          type: array
+          items:
+            type: string
+          example: []
+        unsupported_fields:
+          type: array
+          items:
+            type: string
+          example: []
+        message:
+          type: string
+          example: "Instrument details verified and confirmed against CBS registry."
+
+    ErrorResponse:
+      type: object
+      required:
+        - error_code
+        - error_message
+        - request_id
+        - timestamp
+        - status_code
+      properties:
+        error_code:
+          type: string
+          example: "GATEWAY_UNAVAILABLE"
+        error_message:
+          type: string
+          example: "Core Banking System is currently unreachable."
+        request_id:
+          type: string
+          example: "REQ-ERR-503"
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-10-27T14:00:00Z"
+        status_code:
+          type: integer
+          example: 503
+        details:
+          type: object
+          additionalProperties: true

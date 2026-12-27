@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 718 >>
+stream
+BT
+/F1 11 Tf
+50 720 Td (STATE BANK OF INDIA - TERM DEPOSIT RECEIPT) Tj
+-50 -720 Td
+50 698 Td (Branch: Nariman Point, Mumbai | IFSC: SBIN0001234) Tj
+-50 -698 Td
+50 676 Td (FDR Number: SBI-FDR-2026-8801) Tj
+-50 -676 Td
+50 654 Td (Principal Amount: Rs. 500,000.00) Tj
+-50 -654 Td
+50 632 Td (Currency: INR) Tj
+-50 -632 Td
+50 610 Td (Rate of Interest: 7.25% p.a.) Tj
+-50 -610 Td
+50 588 Td (Issue Date: 10/01/2026) Tj
+-50 -588 Td
+50 566 Td (Maturity Date: 10/01/2031) Tj
+-50 -566 Td
+50 544 Td (Depositor / Institution: COEP Technological University) Tj
+-50 -544 Td
+50 522 Td (Joint Holder: Member Secretary, AICTE \(Lien Marked\)) Tj
+-50 -522 Td
+50 500 Td (Under AICTE Security Deposit Regulatory Scheme.) Tj
+-50 -500 Td
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1079
+%%EOF

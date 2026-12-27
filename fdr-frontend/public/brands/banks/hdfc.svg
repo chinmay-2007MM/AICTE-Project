@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061b3a"/>
+      <stop offset="52%" stop-color="#003366"/>
+      <stop offset="100%" stop-color="#6b1021"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="25%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#003366" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="750" height="450" fill="url(#bg)"/>
+  <rect width="750" height="450" fill="url(#glow)"/>
+  <!-- Official HDFC Bank Red Square-Cross & Blue Core Monogram -->
+  <g transform="translate(92, 145)">
+    <rect x="0" y="0" width="160" height="160" rx="8" fill="#ed232a"/>
+    <rect x="28" y="28" width="104" height="104" fill="#ffffff"/>
+    <!-- White cross cutouts through the red frame -->
+    <rect x="68" y="0" width="24" height="160" fill="#ffffff"/>
+    <rect x="0" y="68" width="160" height="24" fill="#ffffff"/>
+    <!-- Center Navy Square -->
+    <rect x="52" y="52" width="56" height="56" fill="#004c8f"/>
+  </g>
+  <!-- Bold Crisp Wordmark -->
+  <text x="282" y="228" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="900" font-size="72" letter-spacing="-1.5">HDFC</text>
+  <text x="492" y="228" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="-1">BANK</text>
+  <rect x="284" y="248" width="380" height="4" rx="2" fill="#ed232a"/>
+  <text x="284" y="282" fill="#cbd5e1" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="4.5">WE UNDERSTAND YOUR WORLD</text>
+</svg>

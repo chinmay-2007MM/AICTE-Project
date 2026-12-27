@@ -1,0 +1,41 @@
+{
+  "manifest_version": "1.0.0",
+  "dataset_name": "FDRPravah Synthetic Engineering & Verification Suite",
+  "generated_at": "2026-10-27T17:39:35.095509+00:00",
+  "random_seed": 20260226,
+  "base_reference_date": "2026-10-27",
+  "summary": {
+    "institutions_count": 25,
+    "users_count": 167,
+    "fdr_instruments_count": 300,
+    "bank_registry_records_count": 300,
+    "operational_scenarios_count": 170
+  },
+  "files": {
+    "institutions.csv": {
+      "rows": 25,
+      "sha256": "3c158293727288694ad1c7f03e4c69b24d4732376935afa5d0ee5f15d2e91725",
+      "description": "25 accredited institutions with contact details and states"
+    },
+    "users.csv": {
+      "rows": 167,
+      "sha256": "3e72425d26544fb9def32b678198cf29e10cf0f60881d4fc53cf5f7dd40f069e",
+      "description": "Stakeholder accounts across 5 standard AICTE roles with hashed credentials"
+    },
+    "fdr_instruments.csv": {
+      "rows": 300,
+      "sha256": "a1a69eac185a2b527da0b1fcee568cf7a7cfa05fee2772bb24c054c294003292",
+      "description": "300 FDRs across all lifecycle statuses, renewals lineage, and discrepancy states"
+    },
+    "synthetic_bank_registry.csv": {
+      "rows": 300,
+      "sha256": "249742b53617850e440b34a4da4e939256b8fe04866e6bffbf663ff28c5333a0",
+      "description": "300 bank Core Banking System simulated records aligned with Stoplight Prism"
+    },
+    "scenario_catalog.json": {
+      "scenarios": 170,
+      "sha256": "afe5304deda195cb2bf2046bd14ae6d484476726e4b856889a135208a38a913e",
+      "description": "150 deterministic operational, security, and compliance test scenarios"
+    }
+  }
+}

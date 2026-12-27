@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b5380c"/>
+      <stop offset="48%" stop-color="#6d1d14"/>
+      <stop offset="100%" stop-color="#092047"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9933"/>
+      <stop offset="100%" stop-color="#f37021"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="450" fill="url(#bg)"/>
+  <!-- ICICI Iconic 'i' Dynamic Crest Emblem -->
+  <g transform="translate(95, 135)">
+    <circle cx="85" cy="90" r="82" fill="#ffffff" fill-opacity="0.1" stroke="#fb923c" stroke-opacity="0.45" stroke-width="3"/>
+    <circle cx="96" cy="44" r="18" fill="url(#flame)"/>
+    <path d="M58 142 C66 105, 80 82, 102 72 L116 80 C98 98, 92 120, 88 146 Z" fill="#ffffff"/>
+    <path d="M44 126 C56 86, 86 64, 124 58 C100 76, 80 100, 68 138 Z" fill="url(#flame)"/>
+  </g>
+  <!-- Bold Crisp Wordmark -->
+  <text x="292" y="232" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="900" font-size="76" letter-spacing="-1.5" font-style="italic">ICICI</text>
+  <text x="482" y="232" fill="#fdba74" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="68" letter-spacing="-1">Bank</text>
+  <text x="296" y="274" fill="#fed7aa" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="4">CORPORATE &amp; INSTITUTIONAL BANKING</text>
+</svg>

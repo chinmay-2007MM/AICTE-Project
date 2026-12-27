@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#003874"/>
+      <stop offset="52%" stop-color="#0b1f47"/>
+      <stop offset="100%" stop-color="#8b0d23"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="450" fill="url(#bg)"/>
+  <!-- Kotak Infinity Loop Emblem -->
+  <g transform="translate(86, 145)">
+    <circle cx="80" cy="80" r="74" fill="#ed1c24"/>
+    <path d="M40 80 C40 58, 70 58, 80 80 C90 102, 120 102, 120 80 C120 58, 90 58, 80 80 C70 102, 40 102, 40 80 Z" fill="none" stroke="#ffffff" stroke-width="14"/>
+  </g>
+  <text x="272" y="224" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="900" font-size="82" letter-spacing="-2">kotak</text>
+  <text x="276" y="266" fill="#fca5a5" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="2">Kotak Mahindra Bank</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#97144d"/>
+      <stop offset="55%" stop-color="#610c32"/>
+      <stop offset="100%" stop-color="#22092c"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="450" fill="url(#bg)"/>
+  <!-- Axis Bank Iconic Geometric 'A' Ribbon Emblem -->
+  <g transform="translate(88, 138)">
+    <polygon points="85,8 14,158 54,158 105,50" fill="#ffffff"/>
+    <polygon points="96,86 68,158 156,158 124,86" fill="#f472b6"/>
+  </g>
+  <text x="276" y="232" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="900" font-size="74" letter-spacing="1">AXIS BANK</text>
+  <rect x="278" y="252" width="388" height="3.5" rx="1.75" fill="#f472b6"/>
+  <text x="278" y="284" fill="#fbcfe8" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="5">DIL SE OPEN • TREASURY DESK</text>
+</svg>
