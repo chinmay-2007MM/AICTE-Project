@@ -190,7 +190,7 @@ graph TD
 ## 6. Bank Verification Integration Architecture (Phase 6)
 
 The portal implements an integration-ready, multi-provider banking verification architecture designed to bridge the existing deterministic simulator with authorized Scheduled Commercial Bank APIs and official testing sandboxes.
-
+```mermaid
 graph TD
     Trigger["Verify Trigger / POST /api/v1/fdrs/{id}/verify"] --> RowLock["Acquire PostgreSQL Row Lock (with_for_update)"]
     RowLock --> Router{"Provider Dispatcher"}
@@ -215,7 +215,7 @@ graph TD
     LiveConfirm --> StateTransition
     
     StateTransition --> Audit["Sanitized Tamper-Evident Audit Event"]
-
+```
 
 
 ### Core Invariants & Strict Financial Guardrails
