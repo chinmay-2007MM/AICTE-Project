@@ -1,6 +1,6 @@
 # AICTE Security Deposit & FDR Management Portal — Backend
 
-
+**SIH Problem Statement:** SIH 26265 / SIH2026 — AICTE Security Deposit and Fixed Deposit Receipt Management Portal  
 **System Scope:** Strictly Backend Only (FastAPI + PostgreSQL + SQLAlchemy 2.x + Alembic + Docker Compose)
 
 ---
