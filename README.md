@@ -313,7 +313,7 @@ graph TD
 
 4. **Bounded Retries & Exponential Backoff**:
    - Transient network timeouts, socket disconnects, and HTTP 429 rate limits trigger exponential backoff:  
-     $$\text{delay} = \text{NOTIFICATION\_RETRY\_BACKOFF\_SECONDS} \times 2^{(\text{attempt} - 1)}$$
+    $$\text{delay} = \text{NOTIFICATION\_RETRY\_BACKOFF\_SECONDS} \times 2^{(\text{attempt} - 1)}$$
    - Retries are strictly bounded by `NOTIFICATION_MAX_RETRIES` (default: 3). Upon exhaustion, the notification transitions to `FAILED` and `next_retry_at` is cleared to prevent infinite loops.
    - Permanent failures (such as malformed email syntax or unreachable phone numbers) fail immediately with `error_code = "INVALID_RECIPIENT"` without wasting retries.
 
