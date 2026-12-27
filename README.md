@@ -191,32 +191,32 @@ graph TD
 
 The portal implements an integration-ready, multi-provider banking verification architecture designed to bridge the existing deterministic simulator with authorized Scheduled Commercial Bank APIs and official testing sandboxes.
 
-```mermaid
 graph TD
-    Trigger[Verify Trigger / POST /api/v1/fdrs/{id}/verify] --> RowLock[Acquire PostgreSQL Row Lock with_for_update]
-    RowLock --> Router{Provider Dispatcher}
-    Router -->|SIMULATED Mode| MockProvider[SimulatedBankProvider]
-    Router -->|SANDBOX / LIVE Mode| HttpGateway[ConfigurableHttpBankProvider]
+    Trigger["Verify Trigger / POST /api/v1/fdrs/{id}/verify"] --> RowLock["Acquire PostgreSQL Row Lock (with_for_update)"]
+    RowLock --> Router{"Provider Dispatcher"}
+    Router -->|"SIMULATED Mode"| MockProvider["SimulatedBankProvider"]
+    Router -->|"SANDBOX / LIVE Mode"| HttpGateway["ConfigurableHttpBankProvider"]
     
-    MockProvider --> Banner[Attach SIMULATION_BANNER disclaimer]
-    Banner --> Guard1[Enforce is_confirmed=False & SIMULATED_MATCH]
+    MockProvider --> Banner["Attach SIMULATION_BANNER disclaimer"]
+    Banner --> Guard1["Enforce is_confirmed=False & SIMULATED_MATCH"]
     
-    HttpGateway --> NetCheck{HTTP / Network Status}
-    NetCheck -->|Timeout / Connect Error| Unavail[Map to UNAVAILABLE/TIMEOUT & 503/504]
-    NetCheck -->|429 Rate Limit| Throttled[Map to RATE_LIMITED & 429]
-    NetCheck -->|401/403 Auth Error| Unauthorized[Map to UNAUTHORIZED & 401]
-    NetCheck -->|Malformed JSON / Schema Error| Malformed[Map to SCHEMA_ERROR & 502]
-    NetCheck -->|200 Valid Confirmation| LiveConfirm[Set SOURCE_CONFIRMED & Record cbs_reference_id]
+    HttpGateway --> NetCheck{"HTTP / Network Status"}
+    NetCheck -->|"Timeout / Connect Error"| Unavail["Map to UNAVAILABLE/TIMEOUT (503/504)"]
+    NetCheck -->|"429 Rate Limit"| Throttled["Map to RATE_LIMITED (429)"]
+    NetCheck -->|"401/403 Auth Error"| Unauthorized["Map to UNAUTHORIZED (401)"]
+    NetCheck -->|"Malformed JSON / Schema Error"| Malformed["Map to SCHEMA_ERROR (502)"]
+    NetCheck -->|"200 Valid Confirmation"| LiveConfirm["Set SOURCE_CONFIRMED & Record cbs_reference_id"]
     
-    Guard1 --> StateTransition[Atomic FDR State & Discrepancy Update]
+    Guard1 --> StateTransition["Atomic FDR State & Discrepancy Update"]
     Unavail --> StateTransition
     Throttled --> StateTransition
     Unauthorized --> StateTransition
     Malformed --> StateTransition
     LiveConfirm --> StateTransition
     
-    StateTransition --> Audit[Sanitized Tamper-Evident Audit Event]
-```
+    StateTransition --> Audit["Sanitized Tamper-Evident Audit Event"]
+
+
 
 ### Core Invariants & Strict Financial Guardrails
 
