@@ -1,3 +1,4 @@
+<img width="1917" height="1090" alt="Screenshot 2026-10-31 040932" src="https://github.com/user-attachments/assets/d0cc2d88-072f-401e-87b5-28e0f02c6203" />
 # AICTE Security Deposit & FDR Management Portal — Backend
 
 **SIH Problem Statement:** SIH 26265 / SIH2026 — AICTE Security Deposit and Fixed Deposit Receipt Management Portal  
